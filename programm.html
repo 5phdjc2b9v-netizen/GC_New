@@ -27,13 +27,12 @@
     .gc-catalog-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
     .gc-catalog-card{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(220px,1.18fr);min-height:430px;border:1px solid rgba(17,17,17,.12);border-radius:26px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease}
     .gc-catalog-card:hover{transform:translateY(-3px);border-color:rgba(17,17,17,.32)}
-    .gc-catalog-visual{background:#eee9e1;display:grid;place-items:center;padding:24px;min-height:430px;overflow:hidden}
-    .gc-catalog-visual img{width:320px;height:340px;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(0,0,0,.18))}
-    .gc-catalog-card:first-child .gc-catalog-visual img{transform:scale(1.68);transform-origin:center}
+    .gc-catalog-visual{background:#f5f5f5;display:grid;place-items:center;padding:24px;min-height:430px;overflow:hidden}
+    .gc-catalog-novelties{width:min(100%,180px);height:auto;aspect-ratio:908/1294;display:block;box-shadow:0 12px 18px rgba(0,0,0,.14);overflow:hidden}
     .gc-catalog-backlist{width:min(100%,180px);height:auto;aspect-ratio:171/255;display:block;box-shadow:0 12px 18px rgba(0,0,0,.14)}
     .gc-catalog-card:first-child .catalog-link{color:#c61f2d}
-    .gc-catalog-copy .gc-catalog-heading{overflow-wrap:anywhere;hyphens:auto}
-    .gc-catalog-copy{padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
+    .gc-catalog-copy .gc-catalog-heading{overflow-wrap:normal;hyphens:none;text-wrap:balance}
+    .gc-catalog-copy{padding:34px;min-width:0;container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end}
     .gc-catalog-copy .catalog-label{margin-top:0}
     .gc-catalog-copy h3{font-size:clamp(1.7rem,2.8vw,2.8rem);line-height:1;margin:10px 0 12px;letter-spacing:-.04em}
     .gc-catalog-copy p{color:#666;line-height:1.6;margin:0 0 22px}
@@ -167,7 +166,6 @@
       .program-featured-head p{margin-top:14px}
       .gc-catalog-card{grid-template-columns:1fr;min-height:0}
       .gc-catalog-visual{padding:22px;min-height:0}
-      .gc-catalog-card:first-child .gc-catalog-visual img{transform:scale(1.48)}
       .gc-catalog-copy{padding:24px}
       .coffee-stage,.theme-product-stage{min-height:0;border-radius:22px}
       .theme-product-copy{padding:26px 22px}
@@ -194,7 +192,7 @@
     }
   .topic-tile .topic-tile-heading{display:block;font-size:1.34rem;line-height:1.08;margin:14px 0 0;font-weight:700}
 .catalog-meta .catalog-meta-heading{display:block;font-size:1.12rem;margin:0 0 6px;font-weight:700}
-.gc-catalog-copy .gc-catalog-heading{display:block;font-size:clamp(1.7rem,2.8vw,2.8rem);line-height:1;margin:10px 0 12px;letter-spacing:-.04em;font-weight:700}
+.gc-catalog-copy .gc-catalog-heading{display:block;font-size:clamp(1.2rem,10.6cqi,2.5rem);line-height:1;margin:10px 0 12px;letter-spacing:-.04em;font-weight:700}
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg"><meta name="theme-color" content="#c61f2d"><link rel="stylesheet" href="./assets/css/mega-menu.css?v=20261117-6"></head>
 <body>
@@ -224,11 +222,11 @@
     </div>
     <div class="gc-catalog-pair">
       <a class="gc-catalog-card" href="./26233601_GeoCenter_Vorschau-Herbst-26_WEB-Teil1.pdf" target="_blank" rel="noopener">
-        <div class="gc-catalog-visual"><img src="./assets/images/catalogs/geocenter-programm-2026.png" alt="GeoCenter Neuheiten Herbst 2026"></div>
-        <div class="gc-catalog-copy"><span class="catalog-label">Neuheiten Herbst 2026</span><span class="gc-catalog-heading">Aktuelles Programm</span><p>Die wichtigsten Novitäten und neuen Programme auf einen Blick.</p><span class="catalog-link">Neuheiten ansehen →</span></div>
+        <div class="gc-catalog-visual"><svg class="gc-catalog-novelties" viewBox="471 191 908 1294" role="img" aria-label="GeoCenter Neuheiten Herbst 2026" xmlns="http://www.w3.org/2000/svg"><image href="./assets/images/catalogs/geocenter-programm-2026.png" width="1842" height="1654"/></svg></div>
+        <div class="gc-catalog-copy"><span class="catalog-label">Neuheiten Herbst 2026</span><span class="gc-catalog-heading">Aktuelles<br>Programm</span><p>Die wichtigsten Novitäten und neuen Programme auf einen Blick.</p><span class="catalog-link">Neuheiten ansehen →</span></div>
       </a>
       <a class="gc-catalog-card" href="./26233601_GeoCenter_Vorschau-Herbst-26_WEB-Teil2.pdf" target="_blank" rel="noopener">
-        <div class="gc-catalog-visual"><svg class="gc-catalog-backlist" viewBox="0 0 171 255" role="img" aria-label="GeoCenter Gesamtprogramm 2026" xmlns="http://www.w3.org/2000/svg"><rect width="171" height="255" fill="#faf8f3"/><rect x=".5" y=".5" width="170" height="254" fill="none" stroke="#d7d2c9"/><text x="17" y="27" font-size="10" font-weight="700" letter-spacing="1.5" fill="#bd2332">GEOCENTER</text><rect x="17" y="75" width="27" height="3" fill="#bd2332"/><g fill="#262626" font-weight="700" font-size="22" letter-spacing="-.8"><text x="17" y="108">Gesamt-</text><text x="17" y="132">programm</text></g><text x="17" y="165" font-size="24" font-weight="400" fill="#77736d">2026</text><path d="M17 208H152" stroke="#d5cfc4"/><text x="17" y="225" font-size="7" letter-spacing="1.3" fill="#55514d">BACKLIST</text><text x="17" y="237" font-size="6.5" letter-spacing=".6" fill="#55514d">LIEFERBARES PROGRAMM</text></svg></div>
+        <div class="gc-catalog-visual"><svg class="gc-catalog-backlist" viewBox="0 0 171 255" role="img" aria-label="GeoCenter Gesamtprogramm 2026" xmlns="http://www.w3.org/2000/svg"><rect width="171" height="255" fill="#faf8f3"/><rect x=".5" y=".5" width="170" height="254" fill="none" stroke="#d7d2c9"/><text x="17" y="27" font-size="10" font-weight="700" letter-spacing="1.5" fill="#bd2332">GEOCENTER</text><rect x="17" y="75" width="27" height="3" fill="#bd2332"/><g fill="#262626" font-weight="700" font-size="17" letter-spacing="-.5"><text x="17" y="119" textLength="137" lengthAdjust="spacingAndGlyphs">Gesamtprogramm</text></g><text x="17" y="165" font-size="24" font-weight="400" fill="#77736d">2026</text><path d="M17 208H152" stroke="#d5cfc4"/><text x="17" y="225" font-size="7" letter-spacing="1.3" fill="#55514d">BACKLIST</text><text x="17" y="237" font-size="6.5" letter-spacing=".6" fill="#55514d">LIEFERBARES PROGRAMM</text></svg></div>
         <div class="gc-catalog-copy"><span class="catalog-label">Backlist 2026</span><span class="gc-catalog-heading">Gesamtprogramm</span><p>Bewährte Titel und lieferbare Backlist aus unserem breiten Verlagsportfolio.</p><span class="catalog-link">Gesamtprogramm ansehen →</span></div>
       </a>
     </div>
