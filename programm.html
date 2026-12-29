@@ -188,6 +188,32 @@
   .topic-tile .topic-tile-heading{display:block;font-size:1.34rem;line-height:1.15;margin:0;font-weight:700}
 .catalog-meta .catalog-meta-heading{display:block;font-size:1.12rem;margin:0 0 6px;font-weight:700}
 .gc-catalog-copy .gc-catalog-heading{display:block;font-size:clamp(1.2rem,10.6cqi,2.5rem);line-height:1;margin:10px 0 12px;letter-spacing:-.04em;font-weight:700}
+
+    /* Esterbauer: one coherent feature and direct catalogue entry. */
+    .esterbauer-stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);overflow:hidden;margin:30px 0 0;border:1px solid rgba(17,17,17,.1);border-radius:26px;background:#f1eee8}
+    .esterbauer-feature{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(24px,3.6vw,46px);background:linear-gradient(135deg,#f0ede7,#e9e6df)}
+    .esterbauer-copy h3{font-size:clamp(1.8rem,3vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;max-width:620px;text-wrap:balance}
+    .esterbauer-copy p{max-width:600px;margin:0;color:#676767;line-height:1.55}
+    .esterbauer-book{margin:0 auto;width:min(100%,620px);filter:drop-shadow(0 15px 16px rgba(17,17,17,.19))}
+    .esterbauer-book img{width:100%;height:auto;display:block}
+    .esterbauer-catalog{display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:32px 24px;background:#fff;text-align:center;color:inherit;text-decoration:none;border-left:1px solid rgba(17,17,17,.08);transition:background .2s ease}
+    .esterbauer-catalog:hover{background:#fcf9f6}
+    .esterbauer-catalog:focus-visible{outline:3px solid #b81d2b;outline-offset:-5px}
+    /* Crop only the baked-in white margins of the supplied scan, not the cover. */
+    .esterbauer-catalog-cover{position:relative;overflow:hidden;width:min(100%,208px);aspect-ratio:909/1294;box-shadow:0 10px 22px rgba(17,17,17,.2);transition:transform .2s ease}
+    .esterbauer-catalog-cover img{position:absolute;display:block;width:202.75%;height:auto;max-width:none;left:-51.82%;top:-14.76%}
+    .esterbauer-catalog:hover .esterbauer-catalog-cover{transform:translateY(-3px)}
+    .esterbauer-catalog-meta .catalog-label{margin:0;color:#686868}
+    .esterbauer-catalog-meta h3{font-size:1.4rem;line-height:1.15;letter-spacing:-.02em;margin:6px 0}
+    .esterbauer-catalog-meta p{margin:0;color:#676767;font-size:.9rem;line-height:1.4}
+    .esterbauer-catalog-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:11px 18px;background:#b81d2b;color:#fff;border-radius:999px;font-size:.9rem;font-weight:750;line-height:1.35}
+    .esterbauer-catalog:hover .esterbauer-catalog-cta{background:#8f1620}
+    @media(max-width:760px){
+      .esterbauer-stage{grid-template-columns:1fr;border-radius:22px}
+      .esterbauer-feature{gap:22px;padding:26px 22px}
+      .esterbauer-catalog{border-left:0;border-top:1px solid rgba(17,17,17,.08);padding:26px 22px;gap:20px}
+    }
+    @media(prefers-reduced-motion:reduce){.esterbauer-catalog,.esterbauer-catalog-cover{transition:none}.esterbauer-catalog:hover .esterbauer-catalog-cover{transform:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg"><meta name="theme-color" content="#c61f2d"><link rel="stylesheet" href="./assets/css/mega-menu.css?v=20261117-6"><meta property="og:title" content="Frühjahrsprogramm 2027 &amp; Verlagskataloge | GeoCenter">
 <meta property="og:description" content="GeoCenter Frühjahrsprogramm 2027 für den Buchhandel: aktuelle Novitäten, Gesamtprogramm und Verlagskataloge für Reise, Outdoor, Bildbände, Kinderbücher und mehr.">
@@ -261,14 +287,23 @@
 </div></section>
 
 <section class="program-section" id="rad"><div class="wrap"><div class="section-kicker">Rad &amp; Radtouren</div><h2>Radkompetenz mit Tradition.</h2><p class="section-copy">Tourenbücher, Radkarten und Wanderprogramme für aktive Kundinnen und Kunden. Den Auftakt macht unser langjähriger Partner Esterbauer mit bikeline und hikeline.</p>
-<div class="theme-product-stage">
-  <div class="theme-product-copy"><div class="section-kicker">Rad im Fokus</div><h3>Touren, die<br>ins Regal gehören.</h3><p>Radführer und Karten funktionieren über konkrete Routen, hohe Nutzbarkeit und starke Serienwiedererkennung.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book single-wide"><img loading="lazy" src="./assets/images/portfolio/bikeline-alpe-adria.jpg" alt="bikeline Alpe Adria Radweg"></figure>
+<div class="esterbauer-stage">
+  <div class="esterbauer-feature">
+    <div class="esterbauer-copy">
+      <h3>Touren, die ins Regal gehören.</h3>
+      <p>Radführer und Karten mit konkreten Routen, hoher Nutzbarkeit und starker Serienwiedererkennung.</p>
+    </div>
+    <figure class="esterbauer-book"><img loading="lazy" src="./assets/images/portfolio/bikeline-alpe-adria.jpg" alt="bikeline Alpe Adria Radweg" width="1920" height="1012"></figure>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="./assets/catalogs/pdfs/esterbauer-bikeline-hikeline-2026.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/bikeline-hikeline-2026.png" alt="Esterbauer bikeline hikeline Programm 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">Verlag Esterbauer</span><p>Radreisen · Radkarten · Wanderführer</p><span class="catalog-label">Verlag Esterbauer · Programm 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
+  <a class="esterbauer-catalog" href="./assets/catalogs/pdfs/esterbauer-bikeline-hikeline-2026.pdf" target="_blank" rel="noopener">
+    <div class="esterbauer-catalog-cover"><img loading="lazy" src="./assets/images/catalogs/bikeline-hikeline-2026.png" alt="Esterbauer bikeline und hikeline Gesamtprogramm 2026"></div>
+    <div class="esterbauer-catalog-meta">
+      <span class="catalog-label">Gesamtkatalog 2026</span>
+      <h3>Verlag Esterbauer</h3>
+      <p>Radreisen · Radkarten · Wanderführer</p>
+      <span class="esterbauer-catalog-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="wohnmobil"><div class="wrap"><div class="section-kicker">Wohnmobil &amp; Camping</div><h2>Unterwegs mit dem Wohnmobil.</h2><p class="section-copy">Wohnmobilreisen, Stellplätze, Camping und Tourenplanung bilden eine eigene, starke Sortimentswelt. WOMO steht dabei prominent für einen der etablierten Spezialverlage des Segments; Dolde, ECC und DCC ergänzen das Thema mit Stellplatz- und Campingführern.</p>
