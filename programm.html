@@ -199,9 +199,9 @@
     .esterbauer-catalog{display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:32px 24px;background:#fff;text-align:center;color:inherit;text-decoration:none;border-left:1px solid rgba(17,17,17,.08);transition:background .2s ease}
     .esterbauer-catalog:hover{background:#fcf9f6}
     .esterbauer-catalog:focus-visible{outline:3px solid #b81d2b;outline-offset:-5px}
-    /* Crop only the baked-in white margins of the supplied scan, not the cover. */
-    .esterbauer-catalog-cover{position:relative;overflow:hidden;width:min(100%,208px);aspect-ratio:909/1294;box-shadow:0 10px 22px rgba(17,17,17,.2);transition:transform .2s ease}
-    .esterbauer-catalog-cover img{position:absolute;display:block;width:202.75%;height:auto;max-width:none;left:-51.82%;top:-14.76%}
+    /* Display the original catalogue cover at its native A4 proportions. */
+    .esterbauer-catalog-cover{position:relative;overflow:hidden;width:min(100%,208px);aspect-ratio:595.276/841.89;box-shadow:0 10px 22px rgba(17,17,17,.2);transition:transform .2s ease}
+    .esterbauer-catalog-cover img{display:block;width:100%;height:100%;object-fit:contain}
     .esterbauer-catalog:hover .esterbauer-catalog-cover{transform:translateY(-3px)}
     .esterbauer-catalog-meta .catalog-label{margin:0;color:#686868}
     .esterbauer-catalog-meta h3{font-size:1.4rem;line-height:1.15;letter-spacing:-.02em;margin:6px 0}
@@ -295,10 +295,10 @@
     </div>
     <figure class="esterbauer-book"><img loading="lazy" src="./assets/images/portfolio/bikeline-alpe-adria.jpg" alt="bikeline Alpe Adria Radweg" width="1920" height="1012"></figure>
   </div>
-  <a class="esterbauer-catalog" href="./assets/catalogs/pdfs/esterbauer-bikeline-hikeline-2026.pdf" target="_blank" rel="noopener">
-    <div class="esterbauer-catalog-cover"><img loading="lazy" src="./assets/images/catalogs/bikeline-hikeline-2026.png" alt="Esterbauer bikeline und hikeline Gesamtprogramm 2026"></div>
+  <a class="esterbauer-catalog" href="./assets/catalogs/pdfs/esterbauer-bikeline-hikeline-2027.pdf" target="_blank" rel="noopener">
+    <div class="esterbauer-catalog-cover"><img loading="lazy" src="./assets/images/catalogs/bikeline-hikeline-2027.jpg" alt="Esterbauer bikeline und hikeline Gesamtprogramm 2027"></div>
     <div class="esterbauer-catalog-meta">
-      <span class="catalog-label">Gesamtkatalog 2026</span>
+      <span class="catalog-label">Gesamtkatalog 2027</span>
       <h3>Verlag Esterbauer</h3>
       <p>Radreisen · Radkarten · Wanderführer</p>
       <span class="esterbauer-catalog-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
@@ -414,7 +414,7 @@
 <section class="program-cta"><div class="wrap"><div class="program-cta-box"><div><div class="section-kicker">Sortimentsberatung</div><h2>Sie suchen ein bestimmtes Sortiment?</h2><p>Wir unterstützen Sie gerne dabei, passende Titel und Produktwelten für Ihren Standort und Ihre Zielgruppe zusammenzustellen.</p></div><a class="btn" href="./kontakt">Kontakt zum Vertrieb →</a></div></div></section>
 <section class="gc-data-feature gc-data-feature-compact" aria-labelledby="gc-data-program-title"><div class="wrap gc-data-feature-grid"><div class="gc-data-feature-head"><div class="eyebrow">Das passende Sortiment am passenden Ort</div><h2 id="gc-data-program-title">Programmvielfalt.<br><span class="accent-serif">Gezielt eingesetzt.</span></h2></div><div class="gc-data-feature-copy"><p>Ein gutes Programm ist der Anfang. Die passende Platzierung entsteht aus Sortimentskenntnis, Handelsfeedback und datenbasierten Einblicken in Kundenstrukturen. So betrachten wir nicht nur Titel, sondern auch ihre möglichen Märkte.</p></div></div></section>
 
-<section class="program-section" id="verlagsvorschauen"><div class="wrap"><div class="section-kicker">Verlagsvorschauen</div><h2>Programme der Verlage im Überblick.</h2><p class="section-copy"><a href="./esterbauer-bikeline-hikeline-2026">Verlag Esterbauer – Programm 2026</a> · <a href="./naturzeit-verlagsprogramm-2026">Naturzeit – Verlagsprogramm 2026</a> · <a href="./teneues-fruehjahr-2027">teNeues – Verlagskatalog Frühjahr 2027</a> · <a href="./gestalten-fruehjahr-2027">gestalten – Verlagskatalog Frühjahr 2027</a> · <a href="./raethgloben-katalog-2027">Räthgloben – Katalog 2027</a> · <a href="./iwanowski-verlagsprogramm-2027">Iwanowski’s – Verlagsprogramm 2027</a> · <a href="./biber-butzemann-katalog-2026">Biber &amp; Butzemann – Verlagskatalog 2026</a> · <a href="./world-for-kids-programm-2026">World for Kids – Programm 2026</a> · <a href="./kleine-gestalten-fruehjahr-2027">Kleine gestalten – Verlagskatalog Frühjahr 2027</a></p></div></section>
+<section class="program-section" id="verlagsvorschauen"><div class="wrap"><div class="section-kicker">Verlagsvorschauen</div><h2>Programme der Verlage im Überblick.</h2><p class="section-copy"><a href="./esterbauer-bikeline-hikeline-2027">Verlag Esterbauer – Programm 2027</a> · <a href="./naturzeit-verlagsprogramm-2026">Naturzeit – Verlagsprogramm 2026</a> · <a href="./teneues-fruehjahr-2027">teNeues – Verlagskatalog Frühjahr 2027</a> · <a href="./gestalten-fruehjahr-2027">gestalten – Verlagskatalog Frühjahr 2027</a> · <a href="./raethgloben-katalog-2027">Räthgloben – Katalog 2027</a> · <a href="./iwanowski-verlagsprogramm-2027">Iwanowski’s – Verlagsprogramm 2027</a> · <a href="./biber-butzemann-katalog-2026">Biber &amp; Butzemann – Verlagskatalog 2026</a> · <a href="./world-for-kids-programm-2026">World for Kids – Programm 2026</a> · <a href="./kleine-gestalten-fruehjahr-2027">Kleine gestalten – Verlagskatalog Frühjahr 2027</a></p></div></section>
 </main>
 
 <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><img src="./assets/images/geocenter-logo.svg" alt="GeoCenter" style="width:180px;filter:brightness(0) invert(1)"><p>Verlagsvertrieb für Buchhandel und Nebenmarkt.</p></div><div><h3 class="gc-footer-heading">Kontakt</h3><p>GeoCenter Touristik Medienservice GmbH<br>Kurze Straße 40<br>70794 Filderstadt</p><p><a href="mailto:vertrieb@geocenter.de">vertrieb@geocenter.de</a><br>+49 (0) 711 – 78 19 46 10</p></div><div><h3 class="gc-footer-heading">Navigation</h3><p><a href="./leistungen">Vertriebsleistungen</a><br><br><a href="./programm">Verlagsprogramm</a><br><a href="./unternehmen">Das Unternehmen</a><br><a href="./kontakt">Kontakt & Beratung</a></p></div></div><div class="footer-bottom"><span>© 2026 GeoCenter Touristik Medienservice GmbH</span><span><a href="./impressum-agb">Impressum &amp; AGB</a> · <a href="./datenschutz">Datenschutz</a></span></div></div></footer>
