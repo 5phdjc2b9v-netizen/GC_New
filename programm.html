@@ -189,31 +189,104 @@
 .catalog-meta .catalog-meta-heading{display:block;font-size:1.12rem;margin:0 0 6px;font-weight:700}
 .gc-catalog-copy .gc-catalog-heading{display:block;font-size:clamp(1.2rem,10.6cqi,2.5rem);line-height:1;margin:10px 0 12px;letter-spacing:-.04em;font-weight:700}
 
-    /* Esterbauer: one coherent feature and direct catalogue entry. */
-    .esterbauer-stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);overflow:hidden;margin:30px 0 0;border:1px solid rgba(17,17,17,.1);border-radius:26px;background:#f1eee8}
-    .esterbauer-feature{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(24px,3.6vw,46px);background:linear-gradient(135deg,#f0ede7,#e9e6df)}
-    .esterbauer-copy h3{font-size:clamp(1.8rem,3vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;max-width:620px;text-wrap:balance}
-    .esterbauer-copy p{max-width:600px;margin:0;color:#676767;line-height:1.55}
-    .esterbauer-book{margin:0 auto;width:min(100%,620px);filter:drop-shadow(0 15px 16px rgba(17,17,17,.19))}
-    .esterbauer-book img{width:100%;height:auto;display:block}
-    .esterbauer-catalog{display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:32px 24px;background:#fff;text-align:center;color:inherit;text-decoration:none;border-left:1px solid rgba(17,17,17,.08);transition:background .2s ease}
-    .esterbauer-catalog:hover{background:#fcf9f6}
-    .esterbauer-catalog:focus-visible{outline:3px solid #b81d2b;outline-offset:-5px}
-    /* Display the original catalogue cover at its native A4 proportions. */
-    .esterbauer-catalog-cover{position:relative;overflow:hidden;width:min(100%,208px);aspect-ratio:595.276/841.89;box-shadow:0 10px 22px rgba(17,17,17,.2);transition:transform .2s ease}
-    .esterbauer-catalog-cover img{display:block;width:100%;height:100%;object-fit:contain}
-    .esterbauer-catalog:hover .esterbauer-catalog-cover{transform:translateY(-3px)}
-    .esterbauer-catalog-meta .catalog-label{margin:0;color:#686868}
-    .esterbauer-catalog-meta h3{font-size:1.4rem;line-height:1.15;letter-spacing:-.02em;margin:6px 0}
-    .esterbauer-catalog-meta p{margin:0;color:#676767;font-size:.9rem;line-height:1.4}
-    .esterbauer-catalog-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:11px 18px;background:#b81d2b;color:#fff;border-radius:999px;font-size:.9rem;font-weight:750;line-height:1.35}
-    .esterbauer-catalog:hover .esterbauer-catalog-cta{background:#8f1620}
-    @media(max-width:760px){
-      .esterbauer-stage{grid-template-columns:1fr;border-radius:22px}
-      .esterbauer-feature{gap:22px;padding:26px 22px}
-      .esterbauer-catalog{border-left:0;border-top:1px solid rgba(17,17,17,.08);padding:26px 22px;gap:20px}
+
+    /* Reusable programme showcase: product examples and catalogue access share one stage. */
+    .program-showcase{--cover-height:296px;--cover-max:208px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);overflow:hidden;margin:30px 0 0;border:1px solid rgba(17,17,17,.1);border-radius:26px;background:#f1eee8}
+    .program-showcase.showcase-2{--cover-height:248px;--cover-max:188px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+    .program-showcase.showcase-3{--cover-height:220px;--cover-max:165px;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)}
+    .showcase-feature{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(24px,3.3vw,44px);background:linear-gradient(135deg,#f0ede7,#e9e6df)}
+    .showcase-copy h3{font-size:clamp(1.8rem,3vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;max-width:620px;text-wrap:balance}
+    .showcase-copy p{max-width:600px;margin:0;color:#676767;line-height:1.55}
+    .showcase-copy p+p{margin-top:9px}
+    .showcase-2 .showcase-copy h3,.showcase-3 .showcase-copy h3{font-size:clamp(1.7rem,2.6vw,2.5rem)}
+    .showcase-products{display:grid;align-items:end;justify-items:center;justify-content:center;gap:22px;min-width:0}
+    .showcase-products.one-product{grid-template-columns:minmax(0,1fr);align-items:center}
+    .showcase-products.two-products{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;width:100%;margin:0 auto}
+    .showcase-products.four-products{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .showcase-product{margin:0;display:grid;place-items:center;min-width:0;width:100%;filter:drop-shadow(0 12px 12px rgba(17,17,17,.16))}
+    .showcase-product img{display:block;width:auto;height:auto;max-width:100%;max-height:226px;object-fit:contain}
+    .showcase-product.landscape{width:min(100%,620px)}
+    .showcase-product.landscape img{width:100%;max-height:none}
+    .showcase-product.portrait img{max-height:308px}
+    .showcase-product.puzzle-product img{max-height:350px}
+    .showcase-products.four-products .showcase-product img{max-height:172px}
+    .showcase-3 .showcase-products.two-products .showcase-product img{max-height:218px}
+    .showcase-feature.text-only{justify-content:center}
+    .showcase-feature.maps-feature{padding:38px}
+    .showcase-catalogs{min-width:0;display:grid;grid-template-columns:repeat(1,minmax(0,1fr));background:#fff;border-left:1px solid rgba(17,17,17,.08)}
+    .showcase-2 .showcase-catalogs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .showcase-3 .showcase-catalogs{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .showcase-catalog{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:32px 24px;text-align:center;text-decoration:none;color:inherit;background:#fff;transition:background .2s ease}
+    .showcase-catalog+.showcase-catalog{border-left:1px solid rgba(17,17,17,.09)}
+    .showcase-2 .showcase-catalog,.showcase-3 .showcase-catalog{justify-content:flex-start;padding:28px 16px}
+    .showcase-catalog:hover{background:#fcf9f6}
+    .showcase-catalog:focus-visible{outline:3px solid #b81d2b;outline-offset:-5px}
+    .showcase-cover-slot{height:var(--cover-height);width:100%;display:grid;place-items:center;flex-shrink:0}
+    .showcase-cover{--cover-ratio:.707;position:relative;overflow:hidden;width:min(100%,var(--cover-max),calc(var(--cover-height) * var(--cover-ratio)));aspect-ratio:var(--cover-ratio);box-shadow:0 10px 22px rgba(17,17,17,.18);transition:transform .2s ease}
+    .showcase-cover img{width:100%;height:100%;display:block;object-fit:contain}
+    /* Older supplied cover mocks have baked-in margins; reveal the actual cover only. */
+    .showcase-cover.crop-standard{--cover-ratio:.702;--crop-width:202.86%;--crop-left:-51.87%;--crop-top:-14.76%}
+    .showcase-cover.crop-naturzeit{--cover-ratio:.500;--crop-width:246.26%;--crop-left:-73.13%;--crop-top:-10.10%}
+    .showcase-cover.crop-square{--cover-ratio:1;--crop-width:154.27%;--crop-left:-27.14%;--crop-top:-16.42%}
+    .showcase-cover.square{--cover-ratio:1}
+    .showcase-cover[class*="crop-"] img{position:absolute;max-width:none;width:var(--crop-width);height:auto;left:var(--crop-left);top:var(--crop-top)}
+    .showcase-catalog:hover .showcase-cover{transform:translateY(-3px)}
+    .showcase-catalog-meta{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center}
+    .showcase-2 .showcase-catalog-meta,.showcase-3 .showcase-catalog-meta{flex:1}
+    .showcase-catalog-meta .catalog-label{margin:0;color:#686868;line-height:1.4;letter-spacing:.095em}
+    .showcase-catalog-meta h3{font-size:1.3rem;line-height:1.15;letter-spacing:-.02em;margin:7px 0}
+    .showcase-catalog-meta p{margin:0 0 18px;color:#676767;font-size:.9rem;line-height:1.4}
+    .showcase-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:11px 16px;background:#b81d2b;color:#fff;border-radius:999px;font-size:.87rem;font-weight:750;line-height:1.35;text-align:center}
+    .showcase-cta span{flex-shrink:0}
+    .showcase-catalog:hover .showcase-cta{background:#8f1620}
+    .showcase-catalog.showcase-service{justify-content:center}
+    .showcase-service .showcase-catalog-meta{flex:0}
+    .showcase-service .showcase-catalog-meta h3{font-size:clamp(1.3rem,2vw,1.8rem)}
+    .coffee-feature .coffee-books{background:transparent;padding:6px 0 15px;min-height:0;gap:24px 10px;overflow:visible}
+    .coffee-feature .coffee-book{filter:drop-shadow(0 10px 12px rgba(17,17,17,.22))}
+    .coffee-feature .coffee-book.rolex,.coffee-feature .coffee-book.chanel{--book-width:135px}
+    .coffee-feature .coffee-book.landrover,.coffee-feature .coffee-book.pop,.coffee-feature .coffee-book.sun{--book-width:134px}
+    .coffee-feature .coffee-book figcaption{color:#555}
+    @media(min-width:1100px){
+      .showcase-1 .showcase-feature:has(.portrait),.showcase-1 .showcase-feature:has(.puzzle-product){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);align-items:center;gap:24px}
+      .showcase-1 .showcase-feature:has(.puzzle-product){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
     }
-    @media(prefers-reduced-motion:reduce){.esterbauer-catalog,.esterbauer-catalog-cover{transition:none}.esterbauer-catalog:hover .esterbauer-catalog-cover{transform:none}}
+    @media(max-width:1050px){
+      .program-showcase.showcase-2,.program-showcase.showcase-3{grid-template-columns:1fr}
+      .showcase-2 .showcase-catalogs,.showcase-3 .showcase-catalogs{border-left:0;border-top:1px solid rgba(17,17,17,.08)}
+      .showcase-feature{gap:24px}
+      .showcase-products.four-products{max-width:650px;margin:auto;gap:18px}
+      .showcase-products.four-products .showcase-product img{max-height:210px}
+      .coffee-feature .coffee-books{width:min(100%,550px);margin:auto}
+      .showcase-feature.text-only{padding-block:30px}
+      .showcase-feature.maps-feature .showcase-product{max-width:570px}
+    }
+    @media(max-width:760px){
+      .program-showcase{grid-template-columns:1fr;border-radius:22px}
+      .showcase-feature{padding:26px 22px;gap:22px}
+      .showcase-catalogs{border-left:0;border-top:1px solid rgba(17,17,17,.08)}
+      .showcase-catalog{padding:26px 22px;gap:20px}
+      .showcase-products.four-products{grid-template-columns:repeat(2,minmax(0,1fr));max-width:370px}
+      .showcase-products.four-products .showcase-product img{max-height:174px}
+      .showcase-product.portrait img{max-height:250px}
+      .showcase-product.puzzle-product img{max-height:290px}
+      .showcase-products.two-products .showcase-product img{max-height:200px}
+      .showcase-feature.maps-feature{padding:24px}
+    }
+    @media(max-width:640px){
+      .showcase-2 .showcase-catalogs,.showcase-3 .showcase-catalogs{grid-template-columns:1fr}
+      .showcase-2 .showcase-catalog:not(.showcase-service),.showcase-3 .showcase-catalog:not(.showcase-service){display:grid;grid-template-columns:minmax(86px,.72fr) minmax(0,1.28fr);align-items:center;gap:16px;padding:20px;text-align:left;--cover-height:155px;--cover-max:116px}
+      .showcase-2 .showcase-catalog-meta,.showcase-3 .showcase-catalog-meta{align-items:flex-start;text-align:left}
+      .showcase-2 .showcase-catalog+.showcase-catalog,.showcase-3 .showcase-catalog+.showcase-catalog{border-left:0;border-top:1px solid rgba(17,17,17,.09)}
+      .showcase-2 .showcase-catalog-meta h3,.showcase-3 .showcase-catalog-meta h3{font-size:1.12rem}
+      .showcase-2 .showcase-catalog-meta p,.showcase-3 .showcase-catalog-meta p{font-size:.85rem;margin-bottom:12px}
+      .showcase-2 .showcase-cta,.showcase-3 .showcase-cta{font-size:.78rem;padding:9px 11px;gap:5px}
+      .showcase-2 .showcase-service .showcase-catalog-meta{align-items:center;text-align:center}
+      .coffee-feature .coffee-books{gap:22px 8px;padding:6px 0 10px}
+      .coffee-feature .coffee-book.rolex,.coffee-feature .coffee-book.chanel{--book-width:112px}
+      .coffee-feature .coffee-book.landrover,.coffee-feature .coffee-book.pop,.coffee-feature .coffee-book.sun{--book-width:104px}
+    }
+    @media(prefers-reduced-motion:reduce){.showcase-catalog,.showcase-cover{transition:none}.showcase-catalog:hover .showcase-cover{transform:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg"><meta name="theme-color" content="#c61f2d"><link rel="stylesheet" href="./assets/css/mega-menu.css?v=20261117-6"><meta property="og:title" content="Frühjahrsprogramm 2027 &amp; Verlagskataloge | GeoCenter">
 <meta property="og:description" content="GeoCenter Frühjahrsprogramm 2027 für den Buchhandel: aktuelle Novitäten, Gesamtprogramm und Verlagskataloge für Reise, Outdoor, Bildbände, Kinderbücher und mehr.">
@@ -287,126 +360,204 @@
 </div></section>
 
 <section class="program-section" id="rad"><div class="wrap"><div class="section-kicker">Rad &amp; Radtouren</div><h2>Radkompetenz mit Tradition.</h2><p class="section-copy">Tourenbücher, Radkarten und Wanderprogramme für aktive Kundinnen und Kunden. Den Auftakt macht unser langjähriger Partner Esterbauer mit bikeline und hikeline.</p>
-<div class="esterbauer-stage">
-  <div class="esterbauer-feature">
-    <div class="esterbauer-copy">
-      <h3>Touren, die ins Regal gehören.</h3>
-      <p>Radführer und Karten mit konkreten Routen, hoher Nutzbarkeit und starker Serienwiedererkennung.</p>
-    </div>
-    <figure class="esterbauer-book"><img loading="lazy" src="./assets/images/portfolio/bikeline-alpe-adria.jpg" alt="bikeline Alpe Adria Radweg" width="1920" height="1012"></figure>
+<div class="program-showcase showcase-1">
+  <div class="showcase-feature">
+    <div class="showcase-copy"><h3>Touren, die ins Regal gehören.</h3><p>Radführer und Karten mit konkreten Routen, hoher Nutzbarkeit und starker Serienwiedererkennung.</p></div>
+    <div class="showcase-products one-product"><figure class="showcase-product landscape"><img loading="lazy" src="./assets/images/portfolio/bikeline-alpe-adria.jpg" alt="bikeline Alpe Adria Radweg" width="1920" height="1012"></figure></div>
   </div>
-  <a class="esterbauer-catalog" href="./assets/catalogs/pdfs/esterbauer-bikeline-hikeline-2027.pdf" target="_blank" rel="noopener">
-    <div class="esterbauer-catalog-cover"><img loading="lazy" src="./assets/images/catalogs/bikeline-hikeline-2027.jpg" alt="Esterbauer bikeline und hikeline Gesamtprogramm 2027"></div>
-    <div class="esterbauer-catalog-meta">
-      <span class="catalog-label">Gesamtkatalog 2027</span>
-      <h3>Verlag Esterbauer</h3>
-      <p>Radreisen · Radkarten · Wanderführer</p>
-      <span class="esterbauer-catalog-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/esterbauer-bikeline-hikeline-2027.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover"><img loading="lazy" src="./assets/images/catalogs/bikeline-hikeline-2027.jpg" alt="Esterbauer bikeline und hikeline Gesamtprogramm 2027"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Gesamtkatalog 2027</span><h3>Verlag Esterbauer</h3><p>Radreisen · Radkarten · Wanderführer</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
     </div>
   </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="wohnmobil"><div class="wrap"><div class="section-kicker">Wohnmobil &amp; Camping</div><h2>Unterwegs mit dem Wohnmobil.</h2><p class="section-copy">Wohnmobilreisen, Stellplätze, Camping und Tourenplanung bilden eine eigene, starke Sortimentswelt. WOMO steht dabei prominent für einen der etablierten Spezialverlage des Segments; Dolde, ECC und DCC ergänzen das Thema mit Stellplatz- und Campingführern.</p>
-<div class="theme-product-stage">
-  <div class="theme-product-copy"><div class="section-kicker">Wohnmobil im Fokus</div><h3>Große Reise.<br>Klares Konzept.</h3><p>Wohnmobilführer verbinden Touren, Stellplätze und praktische Planung – ein eigenes Sortiment mit klarer Zielgruppe.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book single"><img loading="lazy" src="./assets/images/portfolio/womo-slowenien-2026.jpg" alt="WOMO Slowenien 2026"></figure>
+<div class="program-showcase showcase-1">
+  <div class="showcase-feature">
+    <div class="showcase-copy"><h3>Große Reise. Klares Konzept.</h3><p>Wohnmobilführer verbinden Touren, Stellplätze und praktische Planung – ein eigenes Sortiment mit klarer Zielgruppe.</p></div>
+    <div class="showcase-products one-product"><figure class="showcase-product portrait"><img loading="lazy" src="./assets/images/portfolio/womo-slowenien-2026.jpg" alt="WOMO Slowenien 2026"></figure></div>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="https://www.geocenter.de/programm" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/womo-2026.png" alt="WOMO Verlag Programm 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">WOMO Verlag</span><p>Wohnmobilreisen · Touren · Regionen</p><span class="catalog-label">Verlagskatalog 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./kontakt">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-standard"><img loading="lazy" src="./assets/images/catalogs/womo-2026.png" alt="WOMO Verlag Programm 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog 2026</span><h3>WOMO Verlag</h3><p>Wohnmobilreisen · Touren · Regionen</p>
+      <span class="showcase-cta">Katalog anfragen <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="outdoor"><div class="wrap"><div class="section-kicker">Wandern &amp; Outdoor</div><h2>Draußen zuhause.</h2><p class="section-copy">Wandern, Natur und Wassersport ergänzen das aktive Sortiment und machen die Outdoor-Welt bewusst breiter als klassische Reise.</p>
-<div class="theme-product-stage">
-  <div class="theme-product-copy"><div class="section-kicker">Outdoor im Fokus</div><h3>Unterwegs.<br>Mit Plan.</h3><p>Aktive Themen leben von Orientierung, verlässlichen Informationen und starken Spezialprogrammen.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book one"><img loading="lazy" src="./assets/images/portfolio/bikeline-alpe-adria.jpg" alt="bikeline Alpe Adria Radweg"></figure>
-    <figure class="stage-book two"><img loading="lazy" src="./assets/images/portfolio/womo-slowenien-2026.jpg" alt="WOMO Slowenien 2026"></figure>
+<div class="program-showcase showcase-2">
+  <div class="showcase-feature text-only">
+    <div class="showcase-copy"><h3>Unterwegs. Mit Plan.</h3><p>Aktive Themen leben von Orientierung, verlässlichen Informationen und starken Spezialprogrammen.</p></div>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="./assets/catalogs/pdfs/naturzeit-verlagsprogramm-2026.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/naturzeit-2026.webp" alt="Naturzeit Programm Wandern 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">Naturzeit</span><p>Wandern · Naturreisen · Aktivurlaub</p><span class="catalog-label">Naturzeit · Verlagsprogramm 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
-<a class="catalog-card" href="https://www.thomas-kettler-verlag.de/wp-content/uploads/2025/11/Vorschau_2026_TKV_kl.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/kettler-wassersport-2026.png" alt="Thomas Kettler Verlag Wassersport Kanu 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">Thomas Kettler Verlag</span><p>Wassersport · SUP · Kanu</p><span class="catalog-label">Verlagskatalog 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/naturzeit-verlagsprogramm-2026.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-naturzeit"><img loading="lazy" src="./assets/images/catalogs/naturzeit-2026.webp" alt="Naturzeit Programm Wandern 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagsprogramm 2026</span><h3>Naturzeit</h3><p>Wandern · Naturreisen · Aktivurlaub</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <a class="showcase-catalog" href="https://www.thomas-kettler-verlag.de/wp-content/uploads/2025/11/Vorschau_2026_TKV_kl.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-standard"><img loading="lazy" src="./assets/images/catalogs/kettler-wassersport-2026.png" alt="Thomas Kettler Verlag Wassersport Kanu 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog 2026</span><h3>Thomas Kettler Verlag</h3><p>Wassersport · SUP · Kanu</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="coffee"><div class="wrap"><div class="section-kicker">Coffee Table, Bildband &amp; Design</div><h2>Große Bilder. Starke Flächen.</h2><p class="section-copy">Coffee Table Books, Fotografie, Design und Architektur gehören zu den wichtigen Standbeinen unseres Programms – visuell stark und ideal für hochwertige Präsentationen.</p>
-<div class="coffee-stage" aria-label="Auswahl großformatiger Coffee Table Books">
-  <div class="coffee-stage-copy">
-    <div class="section-kicker">Coffee Table Books &amp; Bildbände</div>
-    <h3>Bildwelten<br>mit Format.</h3>
-    <p>Fotografie, Design, Architektur, Reise und Lifestyle: Coffee Table Books und hochwertige Bildbände verbinden starke Inhalte mit besonderer Gestaltung und Ausstattung.</p>
-    <p>Für Buchhandel, Schaufenster und Themenflächen entstehen so Sortimente mit hoher visueller Wirkung und vielfältigen Anknüpfungspunkten.</p>
-    <div class="coffee-stage-scale">Großformatig · hochwertig ausgestattet · visuell stark</div>
-  </div>
-  <div class="coffee-books">
+<div class="program-showcase showcase-2">
+  <div class="showcase-feature coffee-feature">
+    <div class="showcase-copy"><h3>Bildwelten mit Format.</h3><p>Fotografie, Design, Architektur, Reise und Lifestyle: Coffee Table Books und hochwertige Bildbände verbinden starke Inhalte mit besonderer Gestaltung und Ausstattung.</p><p>Für Buchhandel, Schaufenster und Themenflächen entstehen so Sortimente mit hoher visueller Wirkung und vielfältigen Anknüpfungspunkten.</p></div>
+    <div class="coffee-books">
     <figure class="coffee-book rolex"><img loading="lazy" src="./assets/images/coffee/rolex-2026.webp" alt="ROLEX Coffee Table Book"><figcaption>ROLEX</figcaption></figure>
     <figure class="coffee-book chanel"><img loading="lazy" src="./assets/images/coffee/chanel.png" alt="Chanel Coffee Table Book"><figcaption>Chanel</figcaption></figure>
     <figure class="coffee-book landrover"><img loading="lazy" src="./assets/images/coffee/land-rover.png" alt="Land Rover Coffee Table Book"><figcaption>Land Rover</figcaption></figure>
     <figure class="coffee-book pop"><img loading="lazy" src="./assets/images/coffee/pop.webp" alt="POP Coffee Table Book"><figcaption>POP</figcaption></figure>
     <figure class="coffee-book sun"><img loading="lazy" src="./assets/images/coffee/teller-voll-sonne.png" alt="Teller voll Sonne Coffee Table Book"><figcaption>Teller voll Sonne</figcaption></figure>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="./assets/catalogs/pdfs/teneues-fruehjahr-2027.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/teneues-fruehjahr-2027.webp" alt="teNeues Verlagskatalog Frühjahr 2027"></div><div class="catalog-meta"><span class="catalog-meta-heading">teNeues</span><p>Luxuswelten · Uhren &amp; Automobile · Kunst &amp; Fotografie</p><span class="catalog-label">teNeues · Verlagskatalog Frühjahr 2027</span><span class="catalog-link">Katalog Frühjahr 2027 ansehen →</span></div></a>
-<a class="catalog-card" href="./assets/catalogs/pdfs/gestalten-fruehjahr-2027.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/gestalten-fruehjahr-2027.webp" alt="gestalten Verlagskatalog Frühjahr 2027"></div><div class="catalog-meta"><span class="catalog-meta-heading">gestalten</span><p>Lifestyle · Kulinarik · Autokultur · Architektur &amp; Design</p><span class="catalog-label">gestalten · Verlagskatalog Frühjahr 2027</span><span class="catalog-link">Katalog Frühjahr 2027 ansehen →</span></div></a>
+  </div>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/teneues-fruehjahr-2027.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover"><img loading="lazy" src="./assets/images/catalogs/teneues-fruehjahr-2027.webp" alt="teNeues Verlagskatalog Frühjahr 2027"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog Frühjahr 2027</span><h3>teNeues</h3><p>Luxuswelten · Uhren &amp; Automobile · Kunst &amp; Fotografie</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/gestalten-fruehjahr-2027.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover"><img loading="lazy" src="./assets/images/catalogs/gestalten-fruehjahr-2027.webp" alt="gestalten Verlagskatalog Frühjahr 2027"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog Frühjahr 2027</span><h3>gestalten</h3><p>Lifestyle · Kulinarik · Autokultur · Architektur &amp; Design</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
-<section class="program-section" id="karten"><div class="wrap"><div class="section-kicker">Karten &amp; Globen</div><h2>Die Welt im Blick.</h2><p class="section-copy">Karten, Globen und geografische Spezialprodukte verbinden Funktion, Orientierung und hochwertige Präsentation. Räthgloben ergänzt diesen Bereich mit hochwertigen Globen für Handel, Geschenk und Interior.</p><div class="catalog-grid">
-<a class="catalog-card" href="./assets/catalogs/pdfs/raethgloben-katalog-2027.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/raethgloben-katalog-2027.webp" alt="Räthgloben Verlagskatalog 2027"></div><div class="catalog-meta"><span class="catalog-meta-heading">Räthgloben</span><p>Globen · Weltkarten · Designobjekte</p><span class="catalog-label">Räthgloben · Katalog 2027</span><span class="catalog-link">Katalog ansehen →</span></div></a>
-<a class="catalog-card" href="#blattschnitte"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/geocenter-fruehjahr-2027.webp" alt="GeoCenter Programm Frühjahr 2027"></div><div class="catalog-meta"><span class="catalog-meta-heading">Karten &amp; Blattschnitte</span><p>Kartenserien · Regionen · geografische Abdeckung</p><span class="catalog-label">GeoCenter Service</span><span class="catalog-link">Blattschnitte öffnen →</span></div></a>
+<section class="program-section" id="karten"><div class="wrap"><div class="section-kicker">Karten &amp; Globen</div><h2>Die Welt im Blick.</h2><p class="section-copy">Karten, Globen und geografische Spezialprodukte verbinden Funktion, Orientierung und hochwertige Präsentation. Räthgloben ergänzt diesen Bereich mit hochwertigen Globen für Handel, Geschenk und Interior.</p><div class="program-showcase showcase-2">
+  <div class="showcase-feature maps-feature">
+    <div class="showcase-products one-product"><figure class="showcase-product landscape"><img loading="lazy" src="./assets/images/portfolio/raethgloben-full-circle-r.jpg" alt="Räthgloben Globus im Wohnambiente"></figure></div>
+  </div>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/raethgloben-katalog-2027.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover square"><img loading="lazy" src="./assets/images/catalogs/raethgloben-katalog-2027.webp" alt="Räthgloben Verlagskatalog 2027"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Katalog 2027</span><h3>Räthgloben</h3><p>Globen · Weltkarten · Designobjekte</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <a class="showcase-catalog showcase-service" href="#blattschnitte">
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">GeoCenter Service</span><h3>Karten &amp; Blattschnitte</h3><p>Kartenserien · Regionen · geografische Abdeckung</p>
+      <span class="showcase-cta">Blattschnitte öffnen <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="reise"><div class="wrap"><div class="section-kicker">Reise &amp; Entdecken</div><h2>Reise ist das Herzstück unserer DNA.</h2><p class="section-copy">Individualreisen, Städte, Regionen, Reiseerlebnisse und Geschichten rund ums Unterwegssein – kuratiert für unterschiedliche Zielgruppen, Interessen und Sortimente.</p>
-<div class="theme-product-stage dark">
-  <div class="theme-product-copy"><div class="section-kicker">Reise im Fokus</div><h3>Reisen hat<br>viele Formen.</h3><p>Individualreiseführer, Städte- und Regionenprogramme, Lesebücher und inspirierende Reiseerlebnisse eröffnen unterschiedliche Perspektiven auf Orte, Menschen und Kulturen.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book one"><img loading="lazy" src="./assets/images/portfolio/iwanowski-namibia.jpg" alt="Iwanowski Namibia"></figure>
-    <figure class="stage-book two"><img loading="lazy" src="./assets/images/portfolio/lonely-planet-okinawa.webp" alt="Lonely Planet Okinawa"></figure>
-    <figure class="stage-book three"><img loading="lazy" src="./assets/images/portfolio/iwanowski-botswana.jpg" alt="Iwanowski Botswana"></figure>
-    <figure class="stage-book four"><img loading="lazy" src="./assets/images/portfolio/lonely-planet-kyoto.jpg" alt="Lonely Planet Kyoto"></figure>
+<div class="program-showcase showcase-2">
+  <div class="showcase-feature">
+    <div class="showcase-copy"><h3>Reisen hat viele Formen.</h3><p>Individualreiseführer, Städte- und Regionenprogramme, Lesebücher und inspirierende Reiseerlebnisse eröffnen unterschiedliche Perspektiven auf Orte, Menschen und Kulturen.</p></div>
+    <div class="showcase-products four-products"><figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/iwanowski-namibia.jpg" alt="Iwanowski Namibia"></figure>
+<figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/lonely-planet-okinawa.webp" alt="Lonely Planet Okinawa"></figure>
+<figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/iwanowski-botswana.jpg" alt="Iwanowski Botswana"></figure>
+<figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/lonely-planet-kyoto.jpg" alt="Lonely Planet Kyoto"></figure></div>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="./assets/catalogs/pdfs/iwanowski-verlagsprogramm-2027.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/iwanowski-verlagsprogramm-2027.webp" alt="Iwanowski Verlagsprogramm 2027"></div><div class="catalog-meta"><span class="catalog-meta-heading">Iwanowski’s</span><p>Fernreisen · Individualreisen · Reiseführer</p><span class="catalog-label">Iwanowski’s · Verlagsprogramm 2027</span><span class="catalog-link">Katalog ansehen →</span></div></a>
-<a class="catalog-card" target="_blank" rel="noopener" href="./assets/catalogs/pdfs/biber-butzemann-katalog-2026.pdf"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/biber-butzemann-2026.webp" alt="Biber und Butzemann Programm 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">Biber &amp; Butzemann</span><p>Familienreisen · Kinderreiseführer · Deutschland &amp; Europa</p><span class="catalog-label">Biber &amp; Butzemann · Verlagskatalog 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/iwanowski-verlagsprogramm-2027.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover"><img loading="lazy" src="./assets/images/catalogs/iwanowski-verlagsprogramm-2027.webp" alt="Iwanowski Verlagsprogramm 2027"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagsprogramm 2027</span><h3>Iwanowski’s</h3><p>Fernreisen · Individualreisen · Reiseführer</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/biber-butzemann-katalog-2026.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-standard"><img loading="lazy" src="./assets/images/catalogs/biber-butzemann-2026.webp" alt="Biber und Butzemann Programm 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog 2026</span><h3>Biber &amp; Butzemann</h3><p>Familienreisen · Kinderreiseführer · Deutschland &amp; Europa</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="familie"><div class="wrap"><div class="section-kicker">Familie &amp; Kinder</div><h2>Gemeinsam entdecken.</h2><p class="section-copy">Reise, Wissen und visuelles Entdecken für Kinder und Familien – mit eigenständigen Programmen und Überschneidungen zu Reise und Design.</p>
-<div class="theme-product-stage">
-  <div class="theme-product-copy"><div class="section-kicker">Familie im Fokus</div><h3>Entdecken für<br>Groß und Klein.</h3><p>Familienprogramme verbinden Reise, Wissen und Unterhaltung – mit klaren Zielgruppen und eigenständiger Gestaltung.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book one"><img loading="lazy" src="./assets/images/portfolio/world-for-kids-portugal.webp" alt="Portugal for kids"></figure>
-    <figure class="stage-book two"><img loading="lazy" src="./assets/images/portfolio/biber-butzemann-kroatien.webp" alt="Camping-Abenteuer in Kroatien"></figure>
+<div class="program-showcase showcase-3">
+  <div class="showcase-feature">
+    <div class="showcase-copy"><h3>Entdecken für Groß und Klein.</h3><p>Familienprogramme verbinden Reise, Wissen und Unterhaltung – mit klaren Zielgruppen und eigenständiger Gestaltung.</p></div>
+    <div class="showcase-products two-products"><figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/world-for-kids-portugal.webp" alt="Portugal for kids"></figure>
+<figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/biber-butzemann-kroatien.webp" alt="Camping-Abenteuer in Kroatien"></figure></div>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="./assets/catalogs/pdfs/world-for-kids-programm-2026.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/world-for-kids-2026.png" alt="World for Kids Programm 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">World for Kids</span><p>Kinderreiseführer · Länderwissen · Entdecken</p><span class="catalog-label">World for Kids · Programm 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
-<a class="catalog-card" href="./assets/catalogs/pdfs/kleine-gestalten-fruehjahr-2027.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/kleine-gestalten-fruehjahr-2027.webp" alt="Kleine gestalten Programm Frühjahr 2027"></div><div class="catalog-meta"><span class="catalog-meta-heading">Kleine gestalten</span><p>Kinderbuch · Wissen · Design</p><span class="catalog-label">Kleine gestalten · Verlagskatalog Frühjahr 2027</span><span class="catalog-link">Katalog Frühjahr 2027 ansehen →</span></div></a>
-<a class="catalog-card" href="./assets/catalogs/pdfs/biber-butzemann-katalog-2026.pdf" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/biber-butzemann-2026.webp" alt="Biber und Butzemann Programm 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">Biber &amp; Butzemann</span><p>Familienreisen · Kinderreiseführer · Deutschland &amp; Europa</p><span class="catalog-label">Biber &amp; Butzemann · Verlagskatalog 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/world-for-kids-programm-2026.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-standard"><img loading="lazy" src="./assets/images/catalogs/world-for-kids-2026.png" alt="World for Kids Programm 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Programm 2026</span><h3>World for Kids</h3><p>Kinderreiseführer · Länderwissen · Entdecken</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/kleine-gestalten-fruehjahr-2027.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover"><img loading="lazy" src="./assets/images/catalogs/kleine-gestalten-fruehjahr-2027.webp" alt="Kleine gestalten Programm Frühjahr 2027"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog Frühjahr 2027</span><h3>Kleine gestalten</h3><p>Kinderbuch · Wissen · Design</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <a class="showcase-catalog" href="./assets/catalogs/pdfs/biber-butzemann-katalog-2026.pdf" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-standard"><img loading="lazy" src="./assets/images/catalogs/biber-butzemann-2026.webp" alt="Biber und Butzemann Programm 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog 2026</span><h3>Biber &amp; Butzemann</h3><p>Familienreisen · Kinderreiseführer · Deutschland &amp; Europa</p>
+      <span class="showcase-cta">Katalog ansehen (PDF) <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="geschenk"><div class="wrap"><div class="section-kicker">Geschenk &amp; Inspiration</div><h2>Für Anlass, Impuls und Präsentation.</h2><p class="section-copy">Hier bündeln wir passende Verlagsprogramme und von GeoCenter zusammengestellte Verkaufsübersichten – unabhängig davon, ob ein Verlag einen eigenen Katalog anbietet.</p>
-<div class="theme-product-stage">
-  <div class="theme-product-copy"><div class="section-kicker">Geschenk im Fokus</div><h3>Anlass trifft<br>Impuls.</h3><p>Geschenktitel müssen schnell verstanden werden – und auf der Fläche sofort eine Idee auslösen.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book one"><img loading="lazy" src="./assets/images/portfolio/jahrgangsbuch-1955.jpg" alt="Meine ersten 18 Jahre Jahrgang 1955"></figure>
-    <figure class="stage-book two"><img loading="lazy" src="./assets/images/portfolio/1000-places-harz.webp" alt="1000 Places Harz"></figure>
+<div class="program-showcase showcase-1">
+  <div class="showcase-feature">
+    <div class="showcase-copy"><h3>Anlass trifft Impuls.</h3><p>Geschenktitel müssen schnell verstanden werden – und auf der Fläche sofort eine Idee auslösen.</p></div>
+    <div class="showcase-products two-products"><figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/jahrgangsbuch-1955.jpg" alt="Meine ersten 18 Jahre Jahrgang 1955"></figure>
+<figure class="showcase-product"><img loading="lazy" src="./assets/images/portfolio/1000-places-harz.webp" alt="1000 Places Harz"></figure></div>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="./kontakt"><div class="catalog-cover"><img loading="lazy" src="./assets/images/portfolio/jahrgangsbuch-1955.jpg" alt="Jahrgangsbuch aus der Reihe Meine ersten 18 Jahre"></div><div class="catalog-meta"><span class="catalog-meta-heading">GeoCenter Auswahl</span><p>Geschenkbücher · Jahrgangsbücher · Impulstitel</p><span class="catalog-label">GeoCenter Verkaufsübersicht</span><span class="catalog-link">Verkaufsunterlagen anfragen →</span></div></a>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog showcase-service" href="./kontakt">
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">GeoCenter Verkaufsübersicht</span><h3>GeoCenter Auswahl</h3><p>Geschenkbücher · Jahrgangsbücher · Impulstitel</p>
+      <span class="showcase-cta">Verkaufsunterlagen anfragen <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="program-section" id="puzzle"><div class="wrap"><div class="section-kicker">Puzzle &amp; Spiel</div><h2>Visuell. Spielerisch. Impulsstark.</h2><p class="section-copy">Puzzles und spielerische Produkte erweitern das Sortiment über das klassische Buch hinaus und funktionieren besonders gut auf Geschenk- und Aktionsflächen.</p>
-<div class="theme-product-stage">
-  <div class="theme-product-copy"><div class="section-kicker">Puzzle im Fokus</div><h3>Spiel mit<br>Flächenwirkung.</h3><p>Große Formate, starke Motive und hoher Geschenkcharakter machen Puzzle zu einem eigenständigen Impulssegment.</p></div>
-  <div class="theme-product-scene">
-    <figure class="stage-book single-wide"><img loading="lazy" src="./assets/images/portfolio/teampuzzle-grueffelo.webp" alt="TEAMPUZZLE Der Grüffelo"></figure>
+<div class="program-showcase showcase-1">
+  <div class="showcase-feature">
+    <div class="showcase-copy"><h3>Spiel mit Flächenwirkung.</h3><p>Große Formate, starke Motive und hoher Geschenkcharakter machen Puzzle zu einem eigenständigen Impulssegment.</p></div>
+    <div class="showcase-products one-product"><figure class="showcase-product puzzle-product"><img loading="lazy" src="./assets/images/portfolio/teampuzzle-grueffelo.webp" alt="TEAMPUZZLE Der Grüffelo"></figure></div>
   </div>
-</div>
-<div class="catalog-grid">
-<a class="catalog-card" href="https://online.flippingbook.com/view/326111358/" target="_blank" rel="noopener"><div class="catalog-cover"><img loading="lazy" src="./assets/images/catalogs/teampuzzle-herbst-2026.png" alt="TEAMPUZZLE Programm Herbst 2026"></div><div class="catalog-meta"><span class="catalog-meta-heading">TEAMPUZZLE</span><p>Puzzle · Geschenk · Familie</p><span class="catalog-label">Verlagskatalog Herbst 2026</span><span class="catalog-link">Katalog ansehen →</span></div></a>
+  <div class="showcase-catalogs" aria-label="Verlagsprogramme und Verkaufsunterlagen">
+  <a class="showcase-catalog" href="https://online.flippingbook.com/view/326111358/" target="_blank" rel="noopener">
+    <div class="showcase-cover-slot"><div class="showcase-cover crop-square"><img loading="lazy" src="./assets/images/catalogs/teampuzzle-herbst-2026.png" alt="TEAMPUZZLE Programm Herbst 2026"></div></div>
+    <div class="showcase-catalog-meta">
+      <span class="catalog-label">Verlagskatalog Herbst 2026</span><h3>TEAMPUZZLE</h3><p>Puzzle · Geschenk · Familie</p>
+      <span class="showcase-cta">Katalog ansehen <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  </div>
 </div><a class="section-back" href="#themen">↑ Alle Themen</a></div></section>
 
 <section class="map-service" id="blattschnitte"><div class="wrap map-grid"><div><div class="section-kicker">Übersichtskarten</div><h2>Karten &amp; Blattschnitte.</h2><p>Welches Kartenblatt deckt welche Region ab? Hier finden Sie die Blattschnittübersichten unserer Kartenprogramme als PDF. Wählen Sie Deutschland oder Europa aus, um die verfügbaren Übersichten anzusehen.</p><a class="section-back" href="#themen">↑ Alle Themen</a></div><div class="blatt-groups" id="blatt-groups" aria-live="polite"><details class="blatt-group" open><summary>Deutschland <span data-count="Deutschland"></span></summary><div class="blatt-list" data-blatt-list="Deutschland"><div class="blatt-empty">PDF-Liste wird geladen …</div></div></details><details class="blatt-group"><summary>Europa <span data-count="Europa"></span></summary><div class="blatt-list" data-blatt-list="Europa"><div class="blatt-empty">PDF-Liste wird geladen …</div></div></details><details class="blatt-group"><summary>Weltweit <span data-count="Welt"></span></summary><div class="blatt-list" data-blatt-list="Welt"><div class="blatt-empty">PDF-Liste wird geladen …</div></div></details></div></div></section>
