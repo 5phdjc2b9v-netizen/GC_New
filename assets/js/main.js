@@ -1,7 +1,7 @@
-/* Shared analytics bootstrap: currently inert until GA4 ID is configured. */
+/* Shared analytics bootstrap: consent-first conversion tracking. */
 (function () {
   const current = document.currentScript?.src || new URL('assets/js/main.js', document.baseURI).href;
-  const src = new URL('./analytics-consent.js?v=20261117-2', current);
+  const src = new URL('./analytics-consent.js?v=20261214-1', current);
   if (!document.querySelector('script[data-gc-analytics]')) {
     const script = document.createElement('script');
     script.defer = true;
